@@ -8,7 +8,7 @@ export const streamOllama = async (
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "llama2",
+      model: "gemma4:e2b",
       prompt,
       stream: true,
     }),
