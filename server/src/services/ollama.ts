@@ -2,13 +2,14 @@ export const streamOllama = async (
   prompt: string,
   onData: (chunk: string) => void
 ) => {
-  const response = await fetch("http://localhost:11434/api/generate", {
+  const ollamaUrl = process.env.OLLAMA_URL || "http://localhost:11434";
+  const response = await fetch(`${ollamaUrl}/api/generate`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "gemma4:e2b",
+      model: "gemma:2b",
       prompt,
       stream: true,
     }),

@@ -1,0 +1,29 @@
+services:
+  server:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "4000:4000"
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+    command: sh -c "npm install && npm run dev"
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+  model-puller:
+    image: curlimages/curl:latest
+    depends_on:
+      - ollama
+    entrypoint: [ "sh", "-c", "until curl -s http://ollama:11434/api/tags | grep -q 'gemma:2b'; do curl -X POST http://ollama:11434/api/pull -d '{\"name\": \"gemma:2b\"}'; sleep 5; done" ]
+
+volumes:
+  ollama_data:
