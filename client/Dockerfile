@@ -2,9 +2,7 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-COPY package.json .
-COPY vite.config.ts .
-
+COPY package*.json ./
 RUN npm install
 
 COPY . .
